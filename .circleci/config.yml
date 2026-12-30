@@ -2,20 +2,21 @@ version: 2
 jobs:
   build:
     docker:
-      - image: cimg/node:20.18.0
+      - image: cimg/node:24.16.0
 
     working_directory: ~/repo
 
     steps:
       - checkout
+      - run: sudo corepack enable && corepack prepare --activate
       - restore_cache:
           keys:
-            - v3-dependencies-{{ checksum "package-lock.json" }}
-      - run: npm install
+            - v4-dependencies-{{ checksum "pnpm-lock.yaml" }}
+      - run: pnpm install --frozen-lockfile
       - save_cache:
           paths:
             - node_modules
-          key: v3-dependencies-{{ checksum "package-lock.json" }}
-      - run: npm run type-check
-      - run: npm run lint
-      - run: npm run format
+          key: v4-dependencies-{{ checksum "pnpm-lock.yaml" }}
+      - run: pnpm run type-check
+      - run: pnpm run lint
+      - run: pnpm run format
