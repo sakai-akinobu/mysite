@@ -21,7 +21,9 @@ module.exports = tseslint.config(
     },
     settings: {
       react: {
-        version: "detect",
+        // eslint-plugin-react 7.x cannot auto-detect the React version on ESLint 10
+        // ("detect" crashes), so pin it. Keep in sync with the react dependency.
+        version: "19.3",
       },
     },
     rules: {
